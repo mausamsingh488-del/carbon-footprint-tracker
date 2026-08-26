@@ -1,0 +1,131 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Dashboard — Carbon Footprint Tracker{% endblock %}
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h2 class="mb-1">Welcome back, {{ current_user.name.split(' ')[0] }} 👋</h2>
+    <p class="text-muted mb-0">Here's your carbon footprint summary.</p>
+  </div>
+  <a href="{{ url_for('main.activities') }}" class="btn btn-brand"><i class="fa-solid fa-plus me-1"></i>Log Activity</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Total Logged</div>
+      <h3>{{ total_kg }} <small class="fs-6 text-muted">kg</small></h3>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">This Week</div>
+      <h3>{{ week_kg }} <small class="fs-6 text-muted">kg</small></h3>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">This Month</div>
+      <h3>{{ month_kg }} <small class="fs-6 text-muted">kg</small></h3>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="stat-label">Daily Goal</div>
+      <h3>{{ daily_goal }} <small class="fs-6 text-muted">kg</small></h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card-modern p-4 h-100">
+      <h5 class="mb-3">Emissions by Category</h5>
+      {% if by_category %}
+      <canvas id="catChart" height="220"></canvas>
+      {% else %}
+      <p class="text-muted mb-0">No activities logged yet. <a href="{{ url_for('main.activities') }}">Add your first one</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-modern p-4 h-100">
+      <h5 class="mb-3"><i class="fa-solid fa-trophy me-1 text-warning"></i>Community Leaderboard</h5>
+      <p class="text-muted small">Lowest footprint first — anonymized to first names only.</p>
+      <ol class="list-group list-group-numbered">
+        {% for name, total in leaderboard %}
+        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-0 px-0">
+          {{ name.split(' ')[0] }}
+          <span class="badge-soft">{{ "%.1f"|format(total) }} kg</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-7">
+    <div class="card-modern p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Recent Activities</h5>
+        <a href="{{ url_for('main.activities') }}" class="small">View all</a>
+      </div>
+      {% if recent_activities %}
+      <div class="table-responsive">
+        <table class="table table-modern mb-0">
+          <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>CO2 (kg)</th></tr></thead>
+          <tbody>
+            {% for a in recent_activities %}
+            <tr>
+              <td>{{ a.date.strftime('%b %d, %Y') }}</td>
+              <td><span class="badge-soft">{{ a.category|title }}</span></td>
+              <td>{{ a.description }}</td>
+              <td>{{ a.carbon_kg }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="text-muted mb-0">Nothing logged yet.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card-modern p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Active Goals</h5>
+        <a href="{{ url_for('main.goals') }}" class="small">Manage</a>
+      </div>
+      {% if goals %}
+        {% for g in goals %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>{{ g.title }}</span>
+            <span class="text-muted">by {{ g.deadline.strftime('%b %d') }}</span>
+          </div>
+          <div class="progress"><div class="progress-bar" style="width:{{ g.progress_percent(total_kg) }}%"></div></div>
+        </div>
+        {% endfor %}
+      {% else %}
+      <p class="text-muted mb-0">No active goals. <a href="{{ url_for('main.goals') }}">Set one now</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if by_category %}
+<script>
+new Chart(document.getElementById('catChart'), {
+  type: 'pie',
+  data: {
+    labels: {{ by_category.keys()|list|tojson }},
+    datasets: [{ data: {{ by_category.values()|list|tojson }}, backgroundColor: ['#0f9d58','#0b7dda','#34c98f','#f1c40f','#e67e22','#9b59b6'] }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endif %}
+{% endblock %}

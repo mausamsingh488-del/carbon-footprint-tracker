@@ -1,0 +1,41 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Recommendations — Carbon Footprint Tracker{% endblock %}
+{% block dashboard_content %}
+<h2 class="mb-2">Recommendations</h2>
+<p class="text-muted mb-4">Personalized tips based on your biggest emission sources.</p>
+
+{% if by_category %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card-modern p-4">
+      <h6 class="mb-3">Your Breakdown</h6>
+      {% for cat, val in by_category.items()|sort(attribute='1', reverse=True) %}
+      <div class="mb-2">
+        <div class="d-flex justify-content-between small mb-1"><span>{{ cat }}</span><span>{{ "%.1f"|format(val) }} kg</span></div>
+        <div class="progress"><div class="progress-bar" style="width:{{ (val / (by_category.values()|max) * 100)|round(1) }}%"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="row g-3">
+      {% for tip in tips %}
+      <div class="col-md-6">
+        <div class="card-modern p-3 h-100 d-flex flex-row gap-3 align-items-start">
+          <div class="icon-badge flex-shrink-0" style="width:44px;height:44px;font-size:1.1rem;"><i class="fa-solid fa-lightbulb"></i></div>
+          <p class="mb-0 small">{{ tip }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="card-modern p-5 text-center">
+  <i class="fa-solid fa-lightbulb fa-3x mb-3" style="color:var(--brand-1)"></i>
+  <h5>Log a few activities first</h5>
+  <p class="text-muted mb-3">We'll tailor tips to your biggest emission sources once you have some data.</p>
+  <a href="{{ url_for('main.activities') }}" class="btn btn-brand">Log an Activity</a>
+</div>
+{% endif %}
+{% endblock %}

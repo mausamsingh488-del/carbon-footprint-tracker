@@ -1,0 +1,68 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Admin Dashboard — Carbon Footprint Tracker{% endblock %}
+{% block dashboard_content %}
+<h2 class="mb-4"><i class="fa-solid fa-shield-halved me-2"></i>Admin Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Total Users</div>
+      <h3>{{ total_users }}</h3>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Activities Logged</div>
+      <h3>{{ total_activities }}</h3>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card">
+      <div class="stat-label">Total CO2 Tracked</div>
+      <h3>{{ total_co2 }} kg</h3>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-modern p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Recent Feedback</h5>
+        <a href="{{ url_for('main.admin_feedback') }}" class="small">View all</a>
+      </div>
+      {% for f in recent_feedback %}
+      <div class="border-bottom pb-2 mb-2">
+        <div class="d-flex justify-content-between">
+          <strong class="small">{{ f.name }}</strong>
+          <span class="rating-stars small">{% for i in range(f.rating) %}<i class="fa-solid fa-star"></i>{% endfor %}</span>
+        </div>
+        <p class="text-muted small mb-0">{{ f.message[:100] }}{% if f.message|length > 100 %}...{% endif %}</p>
+      </div>
+      {% else %}
+      <p class="text-muted small mb-0">No feedback yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-modern p-4">
+      <h5 class="mb-3">Recent Contact Messages</h5>
+      {% for c in recent_contacts %}
+      <div class="border-bottom pb-2 mb-2">
+        <div class="d-flex justify-content-between">
+          <strong class="small">{{ c.name }}</strong>
+          <span class="text-muted small">{{ c.created_at.strftime('%b %d') }}</span>
+        </div>
+        <p class="text-muted small mb-0">{{ c.subject }}</p>
+      </div>
+      {% else %}
+      <p class="text-muted small mb-0">No messages yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <a href="{{ url_for('main.admin_users') }}" class="btn btn-brand"><i class="fa-solid fa-users me-1"></i>Manage Users</a>
+</div>
+{% endblock %}

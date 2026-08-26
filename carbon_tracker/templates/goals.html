@@ -1,0 +1,61 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Goals — Carbon Footprint Tracker{% endblock %}
+{% block dashboard_content %}
+<h2 class="mb-4">Goals</h2>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card-modern p-4">
+      <h5 class="mb-3">Set a New Goal</h5>
+      <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+          {{ form.title.label(class="form-label") }}
+          {{ form.title(class="form-control", placeholder="e.g. Cut monthly emissions") }}
+        </div>
+        <div class="mb-3">
+          {{ form.target_kg.label(class="form-label") }}
+          {{ form.target_kg(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.deadline.label(class="form-label") }}
+          {{ form.deadline(class="form-control") }}
+        </div>
+        {{ form.submit(class="btn btn-brand w-100") }}
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    {% if goals %}
+    <div class="row g-3">
+      {% for g in goals %}
+      <div class="col-12">
+        <div class="card-modern p-4">
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+              <h6 class="mb-1">{{ g.title }} {% if g.achieved %}<span class="badge bg-success ms-1">Achieved</span>{% endif %}</h6>
+              <p class="text-muted small mb-2">Target: {{ g.target_kg }} kg CO2e &middot; Deadline: {{ g.deadline.strftime('%b %d, %Y') }}</p>
+            </div>
+            {% if not g.achieved %}
+            <form method="POST" action="{{ url_for('main.complete_goal', goal_id=g.id) }}">
+              <button class="btn btn-sm btn-outline-brand">Mark Achieved</button>
+            </form>
+            {% endif %}
+          </div>
+          <div class="progress"><div class="progress-bar" style="width:{{ g.progress_percent(current_total) }}%"></div></div>
+          <p class="small text-muted mt-2 mb-0">{{ g.progress_percent(current_total) }}% progress toward target</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card-modern p-5 text-center h-100 d-flex flex-column justify-content-center">
+      <i class="fa-solid fa-bullseye fa-3x mb-3" style="color:var(--brand-1)"></i>
+      <h5>No goals yet</h5>
+      <p class="text-muted mb-0">Set your first reduction goal using the form on the left.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

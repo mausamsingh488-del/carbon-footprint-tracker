@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Home — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 data-aos="fade-up">Small daily choices. Measurable global impact.</h1>
+    <p data-aos="fade-up" data-aos-delay="100" class="mb-0" style="max-width:640px;">Explore how CarbonTracker turns everyday activities into clear, actionable insight.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="section-title">Why measuring matters</h2>
+        <p class="text-muted">You can't manage what you don't measure. Most people underestimate their footprint by 30-50% — logging real activities closes that gap and turns vague guilt into a concrete, improvable number.</p>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Log electricity, transport, diet, and waste in seconds</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>See weekly and monthly trends at a glance</li>
+          <li class="mb-2"><i class="fa-solid fa-circle-check text-success me-2"></i>Get tips ranked by your actual biggest sources</li>
+        </ul>
+        <a href="{{ url_for('main.calculator') }}" class="btn btn-brand">Calculate My Footprint</a>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="glass-card p-4">
+          <canvas id="homeSampleChart" height="240"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container">
+    <div class="row g-4 text-center">
+      {% for icon, num, label in [('fa-bolt','40%','of footprint from electricity for average users'),('fa-car','30%','comes from daily transport choices'),('fa-utensils','25%','tied directly to diet and food waste')] %}
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index0*80 }}">
+        <div class="card-modern p-4 h-100">
+          <i class="fa-solid {{ icon }} fa-2x mb-3" style="color:var(--brand-1)"></i>
+          <h3>{{ num }}</h3>
+          <p class="text-muted mb-0">{{ label }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+new Chart(document.getElementById('homeSampleChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Electricity','Transport','Diet','Waste'],
+    datasets: [{ data: [40,30,20,10], backgroundColor: ['#0f9d58','#0b7dda','#34c98f','#f1c40f'] }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}

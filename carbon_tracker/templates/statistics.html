@@ -1,0 +1,46 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Statistics — Carbon Footprint Tracker{% endblock %}
+{% block dashboard_content %}
+<h2 class="mb-4">Statistics</h2>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card-modern p-4">
+      <h5 class="mb-3">Last 7 Days</h5>
+      <canvas id="weeklyChart" height="240"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card-modern p-4">
+      <h5 class="mb-3">Emissions by Category</h5>
+      <canvas id="catChart" height="240"></canvas>
+    </div>
+  </div>
+  <div class="col-12">
+    <div class="card-modern p-4">
+      <h5 class="mb-3">Monthly Trend (last 6 months)</h5>
+      <canvas id="monthlyChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+new Chart(document.getElementById('weeklyChart'), {
+  type: 'bar',
+  data: { labels: {{ weekly.keys()|list|tojson }}, datasets: [{ label: 'kg CO2e', data: {{ weekly.values()|list|tojson }}, backgroundColor: '#0f9d58', borderRadius: 6 }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+new Chart(document.getElementById('catChart'), {
+  type: 'doughnut',
+  data: { labels: {{ by_category.keys()|list|tojson }}, datasets: [{ data: {{ by_category.values()|list|tojson }}, backgroundColor: ['#0f9d58','#0b7dda','#34c98f','#f1c40f','#e67e22','#9b59b6'] }] },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: { labels: {{ by_month.keys()|list|tojson }}, datasets: [{ label: 'kg CO2e', data: {{ by_month.values()|list|tojson }}, borderColor: '#0b7dda', backgroundColor: 'rgba(11,125,218,0.15)', fill: true, tension: 0.35 }] },
+  options: { scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

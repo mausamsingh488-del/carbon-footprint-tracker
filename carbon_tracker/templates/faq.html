@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}FAQ — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 data-aos="fade-up">Frequently Asked Questions</h1>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8" data-aos="fade-up">
+        <div class="accordion" id="faqAccordion">
+          {% set faqs = [
+            ('How is my carbon footprint calculated?','We use published average emission factors (e.g. kg CO2 per kWh of electricity or per km driven) applied to the activities you log or the numbers you enter in the calculator. It is an estimate for awareness and habit-building, not a certified audit.'),
+            ('Is CarbonTracker free to use?','Yes. All core features — the calculator, activity tracker, dashboard, goals, and recommendations — are free for individual accounts.'),
+            ('Can I export my data?','Yes, from your dashboard you can export your full activity history as a CSV file or a formatted PDF report at any time.'),
+            ('Is my data private?','Your activity data is only visible to you and, in aggregate/anonymized form, on the community leaderboard. See our Privacy Policy for full details.'),
+            ('How do I reset my password?','Click "Forgot password?" on the login page, enter your email, and follow the reset link (valid for 1 hour).'),
+            ('Can I delete my account?','Yes — contact support and we will permanently remove your account and associated data.'),
+          ] %}
+          {% for q,a in faqs %}
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button {{ 'collapsed' if not loop.first }}" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ loop.index }}">
+                {{ q }}
+              </button>
+            </h2>
+            <div id="faq{{ loop.index }}" class="accordion-collapse collapse {{ 'show' if loop.first }}" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-muted">{{ a }}</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

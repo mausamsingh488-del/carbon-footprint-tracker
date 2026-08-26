@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <nav class="nav flex-column">
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.dashboard' }}" href="{{ url_for('main.dashboard') }}"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.activities' }}" href="{{ url_for('main.activities') }}"><i class="fa-solid fa-list-check"></i> Activity Tracker</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.statistics' }}" href="{{ url_for('main.statistics') }}"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.recommendations' }}" href="{{ url_for('main.recommendations') }}"><i class="fa-solid fa-lightbulb"></i> Recommendations</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.goals' }}" href="{{ url_for('main.goals') }}"><i class="fa-solid fa-bullseye"></i> Goals</a>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.calculator' }}" href="{{ url_for('main.calculator') }}"><i class="fa-solid fa-calculator"></i> Calculator</a>
+      <hr>
+      <a class="nav-link {{ 'active' if request.endpoint == 'main.profile' }}" href="{{ url_for('main.profile') }}"><i class="fa-solid fa-user"></i> Profile</a>
+      <a class="nav-link" href="{{ url_for('main.export_csv') }}"><i class="fa-solid fa-file-csv"></i> Export CSV</a>
+      <a class="nav-link" href="{{ url_for('main.export_pdf') }}"><i class="fa-solid fa-file-pdf"></i> Export PDF</a>
+      {% if current_user.is_admin %}
+      <hr>
+      <a class="nav-link {{ 'active' if 'admin' in request.endpoint }}" href="{{ url_for('main.admin_dashboard') }}"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <div class="app-content">
+    {% block dashboard_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

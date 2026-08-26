@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 data-aos="fade-up">About CarbonTracker</h1>
+    <p data-aos="fade-up" data-aos-delay="100">We believe sustainability starts with awareness.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="text-muted">CarbonTracker was built to make personal carbon accounting simple, visual, and genuinely useful — not another guilt trip, but a practical tool that helps people understand where their emissions actually come from and what to do about them.</p>
+        <p class="text-muted">We combine transparent emission-factor calculations with an approachable interface, so anyone — not just sustainability experts — can start tracking in minutes.</p>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-3">
+          {% for icon, title, desc in [('fa-eye','Transparency','Every number is backed by a documented emission factor, never a black box.'),('fa-users','Community','Anonymized leaderboards keep motivation high without shaming anyone.'),('fa-seedling','Progress over perfection','Small, consistent reductions beat unrealistic all-or-nothing goals.')] %}
+          <div class="col-12">
+            <div class="card-modern p-4 d-flex flex-row align-items-start gap-3">
+              <div class="icon-badge flex-shrink-0"><i class="fa-solid {{ icon }}"></i></div>
+              <div>
+                <h6 class="mb-1">{{ title }}</h6>
+                <p class="text-muted mb-0 small">{{ desc }}</p>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="container text-center">
+    <h2 class="section-title mb-4" data-aos="fade-up">Our Values</h2>
+    <div class="row g-4">
+      {% for icon,title in [('fa-leaf','Sustainability First'),('fa-lock','Privacy Respected'),('fa-chart-simple','Data-Driven'),('fa-heart','User-Centered')] %}
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="{{ loop.index0*60 }}">
+        <i class="fa-solid {{ icon }} fa-2x mb-2" style="color:var(--brand-1)"></i>
+        <p class="mb-0 fw-semibold">{{ title }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

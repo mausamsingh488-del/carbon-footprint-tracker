@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Carbon Calculator — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 data-aos="fade-up"><i class="fa-solid fa-calculator me-2"></i>Carbon Calculator</h1>
+    <p data-aos="fade-up" data-aos-delay="100">Answer a few questions to estimate your monthly CO2 footprint.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="card-modern p-4 p-md-5">
+          <form method="POST" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+              {{ form.electricity_kwh.label(class="form-label") }}
+              {{ form.electricity_kwh(class="form-control") }}
+            </div>
+            <div class="mb-3">
+              {{ form.car_km.label(class="form-label") }}
+              {{ form.car_km(class="form-control") }}
+            </div>
+            <div class="mb-3">
+              {{ form.bike_km.label(class="form-label") }}
+              {{ form.bike_km(class="form-control") }}
+            </div>
+            <div class="mb-3">
+              {{ form.flights_hours.label(class="form-label") }}
+              {{ form.flights_hours(class="form-control") }}
+            </div>
+            <div class="mb-3">
+              {{ form.diet_type.label(class="form-label") }}
+              {{ form.diet_type(class="form-select") }}
+            </div>
+            <div class="mb-4">
+              {{ form.waste_kg.label(class="form-label") }}
+              {{ form.waste_kg(class="form-control") }}
+            </div>
+            {{ form.submit(class="btn btn-brand w-100 py-2") }}
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        {% if total is not none %}
+          <div class="card-modern p-4 p-md-5 text-center h-100 d-flex flex-column justify-content-center">
+            <p class="text-muted mb-1">Estimated Monthly Footprint</p>
+            <h2 style="font-size:3rem;color:var(--brand-1);">{{ total }} kg CO2e</h2>
+            <canvas id="resultChart" height="220" class="my-4"></canvas>
+            <h5 class="text-start mb-3">Top Recommendations</h5>
+            <ul class="text-start text-muted">
+              {% for tip in recommendations %}
+              <li class="mb-2">{{ tip }}</li>
+              {% endfor %}
+            </ul>
+            {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('main.register') }}" class="btn btn-brand mt-2">Create Account to Track Over Time</a>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="glass-card p-5 h-100 d-flex flex-column justify-content-center align-items-center text-center">
+            <i class="fa-solid fa-earth-americas fa-4x mb-3" style="color:var(--brand-1)"></i>
+            <h5>Your results will appear here</h5>
+            <p class="text-muted">Fill out the form and click "Calculate My Footprint".</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% if breakdown %}
+<script>
+new Chart(document.getElementById('resultChart'), {
+  type: 'bar',
+  data: {
+    labels: {{ breakdown.keys()|list|tojson }},
+    datasets: [{
+      label: 'kg CO2e',
+      data: {{ breakdown.values()|list|tojson }},
+      backgroundColor: ['#0f9d58','#0b7dda','#34c98f','#f1c40f','#e67e22']
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endif %}
+{% endblock %}

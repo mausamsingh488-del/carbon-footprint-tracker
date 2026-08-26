@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Services — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 data-aos="fade-up">What We Offer</h1>
+    <p data-aos="fade-up" data-aos-delay="100">Tools for individuals and teams who want to understand and shrink their footprint.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="row g-4">
+      {% set services = [
+        ('fa-calculator','Carbon Calculator','Get an instant monthly estimate from electricity, transport, flights, diet, and waste inputs.'),
+        ('fa-list-check','Activity Tracking','Log daily activities with automatic CO2 estimation by category.'),
+        ('fa-chart-line','Analytics & Statistics','Weekly, monthly, and category-level breakdowns visualized with interactive charts.'),
+        ('fa-bullseye','Goal Setting','Set reduction targets with deadlines and track progress with visual bars.'),
+        ('fa-lightbulb','Personalized Recommendations','Tips ranked by your highest-emission category, updated as your data changes.'),
+        ('fa-file-export','Reporting & Export','Download CSV data or a formatted PDF report for personal records or sharing.'),
+      ] %}
+      {% for icon,title,desc in services %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ loop.index0*60 }}">
+        <div class="card-modern p-4 h-100">
+          <div class="icon-badge mb-3"><i class="fa-solid {{ icon }}"></i></div>
+          <h5>{{ title }}</h5>
+          <p class="text-muted mb-0">{{ desc }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-alt text-center">
+  <div class="container" data-aos="fade-up">
+    <h2 class="section-title">Free for individuals, forever.</h2>
+    <p class="section-sub mx-auto mb-4">All core features are free — no credit card required.</p>
+    <a href="{{ url_for('main.register') }}" class="btn btn-brand btn-lg">Get Started</a>
+  </div>
+</section>
+{% endblock %}

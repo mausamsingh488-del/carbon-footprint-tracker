@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Carbon Footprint Tracker{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card" data-aos="zoom-in">
+    <div class="text-center mb-4">
+      <i class="fa-solid fa-shield-halved fa-2x" style="color:var(--brand-1)"></i>
+      <h3 class="mt-2">Admin Login</h3>
+      <p class="text-muted small">Restricted access — administrators only.</p>
+    </div>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control") }}
+      </div>
+      <div class="mb-4">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+      </div>
+      {{ form.submit(class="btn btn-brand w-100 py-2") }}
+    </form>
+    <p class="text-center text-muted small mt-4 mb-0"><a href="{{ url_for('main.login') }}">Back to user login</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Feedback — Admin{% endblock %}
+{% block dashboard_content %}
+<h2 class="mb-4">User Feedback</h2>
+
+<div class="row g-3">
+  {% for f in pagination.items %}
+  <div class="col-md-6">
+    <div class="card-modern p-4 h-100">
+      <div class="d-flex justify-content-between mb-2">
+        <strong>{{ f.name }}</strong>
+        <span class="rating-stars">{% for i in range(f.rating) %}<i class="fa-solid fa-star"></i>{% endfor %}</span>
+      </div>
+      <p class="text-muted small mb-2">{{ f.email }} &middot; {{ f.created_at.strftime('%b %d, %Y') }}</p>
+      <p class="mb-0">{{ f.message }}</p>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted text-center py-5">No feedback submitted yet.</p>
+  {% endfor %}
+</div>
+
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    <li class="page-item {{ 'disabled' if not pagination.has_prev }}"><a class="page-link" href="{{ url_for('main.admin_feedback', page=pagination.prev_num) }}">Previous</a></li>
+    {% for p in pagination.iter_pages() %}
+      {% if p %}
+      <li class="page-item {{ 'active' if p == pagination.page }}"><a class="page-link" href="{{ url_for('main.admin_feedback', page=p) }}">{{ p }}</a></li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    <li class="page-item {{ 'disabled' if not pagination.has_next }}"><a class="page-link" href="{{ url_for('main.admin_feedback', page=pagination.next_num) }}">Next</a></li>
+  </ul>
+</nav>
+{% endblock %}
